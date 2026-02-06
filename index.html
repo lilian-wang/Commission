@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="author" content="Lilian">
+        <title>Commission</title>
+        <link rel="stylesheet" href="css/style.css" type="text/css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cormorant">
+    </head>
+    <body>
+        <script type="text/javascript">
+            // Staging Area: declare all variable first
+            let userName = '';
+            let userInput = '';
+            let userInputLower = '';
+            let commissionMessage = '';
+            let salesAmount = 0;
+            let salesTotal = 0;
+            let commissionRate = 0;
+            let commissionTotal = 0;
+            let salesTotalFormatted = new Object();
+            let commissionRateFormatted = new Object();
+            let commissionTotalFormatted = new Object();
+            let earningsFormatted = new Object();
+
+            // Ask user for their name
+            userName = prompt('Welcome to Commission! Please enter your name to get started: ');
+
+            if (userName === null || userName.trim() === '') {
+                commissionMessage = 'Invalid entry.<br>Please press F5 to start again.';
+            }
+            else {
+                do {
+                    // Ask user to enter the dollar amount or done
+                    userInput = prompt(
+                        'Enter the dollar amount for your sales a single sale at a time. Enter Done when you are ' + 
+                        'finished.');
+
+                    if (userInput === null || userInput.trim() === '') {
+                        alert('Invalid entry. Please enter a number or Done.');
+                        continue;
+                    } 
+                    
+                    userInputLower = userInput.toLowerCase();
+
+                    if (userInputLower !== 'done') {
+                        salesAmount = Number(userInput);
+
+                        if (Number.isNaN(salesAmount)) {
+                            alert('Invalid entry. Please enter a number or Done.');
+                        } else {
+                            salesTotal += salesAmount;
+                        }
+                    }
+                } while (userInputLower !== 'done');
+                
+                // Determine commission rate
+                if (salesTotal <= 0) {
+                    commissionRate = 0;
+                } else if (salesTotal <= 499.99) {
+                    commissionRate = 0.05;
+                } else if (salesTotal <= 999.99) {
+                    commissionRate = 0.1;
+                } else {
+                    commissionRate = 0.15;
+                }
+
+                // Calculate commission total
+                commissionTotal = salesTotal * commissionRate;
+
+                // Format values
+                salesTotalFormatted = Intl.NumberFormat("en-US", 
+                    {style: "currency", currency: "USD"}).format(salesTotal);
+                
+                commissionRateFormatted = Intl.NumberFormat("en-US",
+                    {style: "percent", minimumFractionDigits: 2}).format(commissionRate);
+
+                commissionTotalFormatted = Intl.NumberFormat("en-US",
+                    {style: "currency", currency: "USD"}).format(commissionTotal);
+                
+                earningsFormatted = Intl.NumberFormat("en-US",
+                    {style: "currency", currency: "USD"}).format(salesTotal + commissionTotal);
+
+                // Build final message
+                commissionMessage = 
+                    `<p>Hello ${userName}, Here is your Weekly Commission Report.</p>` +
+                    `<p>Your sales total is ${salesTotalFormatted}, so your commission rate is ` + 
+                    `${commissionRateFormatted}<br>` + 
+                    `Your total commission is ${commissionTotalFormatted}.<br>` + 
+                    `Your total earnings are ${earningsFormatted}</p>`;   
+            }
+
+            // Output message to the HTML page
+            document.write(commissionMessage);
+        </script>
+    </body>
+</html>
